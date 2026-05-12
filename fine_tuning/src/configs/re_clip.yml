@@ -1,0 +1,49 @@
+model:
+  base_checkpoint: "openai/clip-vit-base-patch32"
+
+training:
+  device: "cuda"
+  epochs: 1
+  batch_size: 8
+  learning_rate: 1.0e-7
+  max_length: 77
+
+dataset:
+  training:
+    path: "/home/iml/ben.schaper/masters-thesis/hierarcxr/data/padchest_gr_hierarcaps_images.csv"
+    debug: false
+
+validation:
+  enabled: true
+  split_ratio: 0.1
+  frequency: 500
+
+loss:
+  lambda_p: 10.0
+  lambda_e: 1.0
+  lambda_m: 1.0
+
+output:
+  dir: "output/hierarcxr/clip_base"
+  weights_filename: "clip_ft"
+  logs_filename: "loss_logs.json"
+
+logging:
+  console:
+    verbose: true
+  wandb:
+    enabled: true
+    project: "hierarcxr"
+    entity:
+    name: "hierarcxr"
+    tags: ["radial embedding"]
+    notes: "radial embedding fine-tuning"
+
+evaluation:
+  hierarchies:
+    enabled: true
+    edges_path: "/home/iml/ben.schaper/masters-thesis/hierarcxr/data/padchest_gr_poset/edges.csv"
+    labels_path: "/home/iml/ben.schaper/masters-thesis/hierarcxr/data/padchest_gr_poset/labels.csv"
+    iteration_frequency: 500
+
+override: {}

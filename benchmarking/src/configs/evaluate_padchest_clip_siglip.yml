@@ -1,0 +1,27 @@
+# Metadata
+run_tag: openai-clip-vit-base-patch32-siglip
+
+# Model
+medclip: false
+checkpoint_path: /home/iml/ben.schaper/masters-thesis/hierarcxr/hierarcxr/scripts/outputs/siglip_run_cae_projections_only/checkpoints/baseline
+
+## Padchest Dataset
+PADCHEST_GR_8BIT_PNG_PATH: "/home/iml/ben.schaper/masters-thesis/medical-vlm/thesis/data/padchest/rbg-8bit"
+PADCHEST_GR_POSET_LABELS_PATH: "/home/iml/ben.schaper/masters-thesis/medical-vlm/thesis/data/padchest/poset/labels.csv"
+PADCHEST_GR_POSET_EDGES_PATH: "/home/iml/ben.schaper/masters-thesis/medical-vlm/thesis/data/padchest/poset/edges.csv"
+PADCHEST_GR_ONE_HOT_LABEL_PATH: "/home/iml/ben.schaper/masters-thesis/medical-vlm/thesis/data/padchest/one-hot/label"
+PADCHEST_GR_ONE_HOT_LABEL_GROUP_PATH: "/home/iml/ben.schaper/masters-thesis/medical-vlm/thesis/data/padchest/one-hot/label_group"
+PADCHEST_GR_ROOT_PATH: "/mnt/IML-Proj/public_datasets/cxr/BIMCV-Padchest-GR/"
+PADCHEST_GR_PROMPT_DICT_PATH: "/home/iml/ben.schaper/masters-thesis/medical-vlm/thesis/data/padchest/prompts/label_group/padchest_label_group_sentences.json"
+
+val_batch_size: 32
+test_batch_size: 32
+n_prompt_samples: 5
+beta: 1
+
+# Root-Image Interpolation
+root_embedding:
+  type: "empirical"         # Options: "empirical", "text", "custom"
+  # text: ""             # Used when type="text" - use "" for empty string or any custom text
+  max_batches: 50      # Used when type="empirical" - how many batches to use for computation
+  # embedding_path: "/path/to/custom/embedding.pt"  # Used when type="custom"

@@ -1,0 +1,32 @@
+dataset:
+  csv: "/home/iml/ben.schaper/masters-thesis/medical-vlm/experiments/code/misc/captions_train.csv"
+  val_csv: "/home/iml/ben.schaper/masters-thesis/medical-vlm/experiments/code/misc/captions_val.csv"
+  pt_cache_dir: "/home/iml/ben.schaper/masters-thesis/hierarcxr/data/preprocessed/openai-clip-vit-base-patch32"
+  caption_col: "captions"
+  val_ratio: 0.1
+  num_workers: 4
+
+model:
+  base_checkpoint: "openai/clip-vit-base-patch32"
+
+training:
+  seed: 42
+  batch_size: 128
+  epochs: 30
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  device: "cuda:0"
+
+output:
+  dir: "output/siglip_clip"
+
+logging:
+  wandb:
+    enabled: true
+    project: "hierarcxr"
+    name: "siglip-multi-label-cae-projections-only"
+
+PADCHEST_GR_8BIT_PNG_PATH: "/home/iml/ben.schaper/masters-thesis/medical-vlm/thesis/data/padchest/rbg-8bit-jpg" # changed from PNG to JPG
+PADCHEST_GR_POSET_LABELS_PATH: "/home/iml/ben.schaper/masters-thesis/medical-vlm/thesis/data/padchest/poset/labels.csv"
+PADCHEST_GR_POSET_EDGES_PATH: "/home/iml/ben.schaper/masters-thesis/medical-vlm/thesis/data/padchest/poset/edges.csv"
+PADCHEST_GR_ONE_HOT_LABEL_GROUP_PATH: "/home/iml/ben.schaper/masters-thesis/medical-vlm/thesis/data/padchest/one-hot/label_group"
